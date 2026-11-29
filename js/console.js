@@ -38,3 +38,75 @@
     update();
   });
 })();
+
+// Click any figure image or video to view it large in an overlay. Esc, the close button or the backdrop closes it.
+(function () {
+  var figs = document.querySelectorAll('main figure');
+  if (!figs.length) return;
+  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+  var lb = document.createElement('div');
+  lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Enlarged view');
+  lb.innerHTML = '<button class="lb-close" type="button">Close <span aria-hidden="true">✕</span></button><div class="lb-scroll"><div class="lb-stage"></div></div>';
+  document.body.appendChild(lb);
+  var stage = lb.querySelector('.lb-stage'), scroller = lb.querySelector('.lb-scroll'), closeBtn = lb.querySelector('.lb-close'), last = null, srcVideo = null;
+
+  function open(media, fig, fullSrc) {
+    last = document.activeElement; stage.innerHTML = ''; lb.classList.remove('tall');
+    var el;
+    if (media.tagName === 'VIDEO') {
+      el = document.createElement('video'); el.controls = true; el.muted = true; el.playsInline = true; el.poster = media.poster || '';
+      media.querySelectorAll('source').forEach(function (s) { var c = document.createElement('source'); c.src = s.src; c.type = s.type; el.appendChild(c); });
+      if (!media.querySelector('source') && media.currentSrc) el.src = media.currentSrc;
+      srcVideo = media; var t = media.currentTime || 0; media.pause();
+      el.addEventListener('loadedmetadata', function () { try { el.currentTime = t; } catch (e) {} el.play().catch(function () {}); }, { once: true });
+    } else {
+      el = document.createElement('img'); el.src = fullSrc || media.currentSrc || media.src; el.alt = media.alt || '';
+      var check = function () { if (el.naturalHeight / el.naturalWidth > 1.15) lb.classList.add('tall'); };
+      if (el.complete) check(); else el.addEventListener('load', check, { once: true });
+    }
+    stage.appendChild(el);
+    var cap = fig && fig.querySelector('figcaption');
+    if (cap) { var p = document.createElement('p'); p.className = 'lb-cap'; p.textContent = cap.textContent.trim(); stage.appendChild(p); }
+    lb.classList.add('open'); document.documentElement.classList.add('lb-lock'); scroller.scrollTop = 0; closeBtn.focus();
+  }
+  function close() {
+    var v = stage.querySelector('video');
+    if (v && srcVideo) { try { srcVideo.currentTime = v.currentTime; } catch (e) {} v.pause(); }
+    lb.classList.remove('open'); document.documentElement.classList.remove('lb-lock'); stage.innerHTML = ''; srcVideo = null;
+    if (last && last.focus) last.focus();
+  }
+  closeBtn.addEventListener('click', close);
+  scroller.addEventListener('click', function (e) { if (e.target === scroller || e.target === stage) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+
+  function addButton(host, handler, label) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'zoom-btn'; b.setAttribute('aria-label', label); b.innerHTML = icon;
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); handler(); });
+    host.appendChild(b);
+  }
+  figs.forEach(function (fig) {
+    // scrollable app frames: expand to the full-length original
+    var frame = fig.querySelector('.sf-frame');
+    if (frame) {
+      var full = fig.querySelector('.sf-open'), content = fig.querySelector('.sf-content') || fig.querySelector('.sf-view img');
+      frame.classList.add('zoomable');
+      addButton(frame, function () { open(content, fig, full ? full.href : null); }, 'View the full screen');
+      if (full) full.addEventListener('click', function (e) { e.preventDefault(); open(content, fig, full.href); });
+      return;
+    }
+    fig.querySelectorAll('img, video').forEach(function (m) {
+      var host = m.parentElement;
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      host.classList.add('zoomable');
+      if (m.tagName === 'VIDEO') {
+        addButton(host, function () { open(m, fig); }, 'Play larger');
+      } else {
+        host.classList.add('img-z');
+        host.setAttribute('tabindex', '0'); host.setAttribute('role', 'button'); host.setAttribute('aria-label', 'Enlarge: ' + (m.alt || 'image'));
+        host.addEventListener('click', function () { open(m, fig); });
+        host.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(m, fig); } });
+        addButton(host, function () { open(m, fig); }, 'Enlarge image');
+      }
+    });
+  });
+})();
