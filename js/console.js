@@ -94,6 +94,7 @@
       if (full) full.addEventListener('click', function (e) { e.preventDefault(); open(content, fig, full.href); });
       return;
     }
+    if (fig.querySelector('.cmp')) return;
     fig.querySelectorAll('img, video').forEach(function (m) {
       var host = m.parentElement;
       if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
@@ -108,5 +109,14 @@
         addButton(host, function () { open(m, fig); }, 'Enlarge image');
       }
     });
+  });
+})();
+
+// Before/after compare sliders.
+(function () {
+  document.querySelectorAll('.cmp').forEach(function (c) {
+    var r = c.querySelector('input[type=range]');
+    function set() { c.style.setProperty('--pos', r.value + '%'); }
+    r.addEventListener('input', set); set();
   });
 })();
