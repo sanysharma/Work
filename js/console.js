@@ -94,7 +94,7 @@
       if (full) full.addEventListener('click', function (e) { e.preventDefault(); open(content, fig, full.href); });
       return;
     }
-    if (fig.querySelector('.cmp')) return;
+    if (fig.querySelector('.cmp, .proto')) return;
     fig.querySelectorAll('img, video').forEach(function (m) {
       var host = m.parentElement;
       if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
@@ -118,5 +118,22 @@
     var r = c.querySelector('input[type=range]');
     function set() { c.style.setProperty('--pos', r.value + '%'); }
     r.addEventListener('input', set); set();
+  });
+})();
+
+// Embedded prototypes: load on demand, scaled to fit. On small screens open full screen instead.
+(function () {
+  document.querySelectorAll('.proto').forEach(function (box) {
+    var btn = box.querySelector('.proto-start'), src = box.getAttribute('data-src');
+    var w = +box.getAttribute('data-w') || 1440, h = +box.getAttribute('data-h') || 900;
+    function fit(f) { var k = box.clientWidth / w; f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = 'scale(' + k + ')'; }
+    btn.addEventListener('click', function () {
+      if (window.innerWidth < 760) { window.open(src, '_blank', 'noopener'); return; }
+      var f = document.createElement('iframe');
+      f.src = src; f.title = 'Interactive prototype'; f.setAttribute('loading', 'lazy');
+      f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-downloads allow-forms allow-modals');
+      fit(f); box.innerHTML = ''; box.appendChild(f); box.classList.add('live');
+      window.addEventListener('resize', function () { fit(f); });
+    });
   });
 })();
