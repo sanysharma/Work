@@ -15,6 +15,13 @@
 /* keep the side nav in the same place on every screen: the layout is always at least one screen tall,
    so the sticky nav never runs out of room and slides up on short pages */
 main[class*="awsui_layout_"] { min-height: 100vh !important; }
+
+/* collapsed side nav: a white rail with a dark expand button */
+[class*="awsui_navigation-container_"]:has(> nav[class*="awsui_show-navigation_"]) { background: #fff !important; }
+nav[class*="awsui_show-navigation_"] { background: #fff !important; border-right: 1px solid #e9ebed !important; box-shadow: none !important; }
+nav[class*="awsui_show-navigation_"] [class*="awsui_navigation-toggle_"] { background: #1d222b !important; color: #fff !important; border-color: #1d222b !important; border-radius: 8px !important; }
+nav[class*="awsui_show-navigation_"] [class*="awsui_navigation-toggle_"]:hover { background: #000 !important; }
+nav[class*="awsui_show-navigation_"] [class*="awsui_navigation-toggle_"] svg { color: #fff !important; stroke: currentColor; }
 </style>
 <script>
 /* start each screen at the top, so the layout never opens half-scrolled */
