@@ -353,3 +353,9 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 .ru-strip { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; }
 .ru-strip .ru-svc { margin: 0; justify-self: start; }
 @media (max-width: 760px) { .ru-navs { gap: 8px; } .ru-svc { font-size: 11px; padding: 2px 7px; } .ru-strip { grid-template-columns: 1fr; gap: 6px; } }
+/* ---- Cloud: managed access figure ---- */
+.managed-fig { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 5.2fr); gap: 16px; align-items: center; padding: clamp(16px, 2.6vw, 28px); border: 1px solid var(--hair); border-radius: 16px; background: var(--panel); }
+.managed-fig img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--hair); }
+.mf-arrow { font-size: 24px; color: var(--ink); }
+.managed-fig .ru-svc { margin-top: 10px; }
+@media (max-width: 760px) { .managed-fig { grid-template-columns: 1fr; } .mf-nav img { max-height: 320px; width: auto; } .mf-arrow { transform: rotate(90deg); justify-self: center; } }
