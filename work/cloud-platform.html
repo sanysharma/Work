@@ -71,7 +71,7 @@
 <figure class="gap-fig">
   <span class="vis-k">Visual 01 · Hero</span>
   <div class="ph top" style="aspect-ratio:16/9"><video controls muted playsinline preload="metadata" poster="../images/cloud/login-home-poster.jpg" aria-label="Logging in to Airtel Cloud and exploring the home overview"><source src="../images/cloud/login-home.mp4" type="video/mp4"></video></div>
-  <figcaption>Fig. 1 — Into Airtel Cloud: sign in with an email OTP, choose a tenant, cell and role, then land on the home overview of services, uptime, security alerts, open cases, usage across clouds and AI recommendations. Email addresses are blurred.</figcaption>
+  <figcaption>Fig. 1 — Into Airtel Cloud with the new direct sign-in (in development): sign in with an email OTP, choose a tenant, cell and role, then land on the home overview of services, uptime, security alerts, open cases, usage across clouds and AI recommendations. Email addresses are blurred.</figcaption>
 </figure>
 
 <section class="narrow sec">
@@ -96,6 +96,7 @@
   <p>The bigger problems were:</p>
   <ul>
     <li>Inconsistent interaction patterns across services.</li>
+    <li>A detour just to get in: every sign-in went through Airtel Thanks for Business single sign-on, not the cloud platform itself.</li>
     <li>Limited clarity around service discovery and navigation.</li>
     <li>Security information that didn't always help users decide what to do next.</li>
     <li>A support journey fragmented across multiple teams.</li>
@@ -406,6 +407,18 @@
   <div class="ph top" style="aspect-ratio:16/9"><video controls muted playsinline preload="metadata" poster="../images/cloud/catalogue-poster.jpg" aria-label="Opening the Airtel Cloud service catalogue from the top bar"><source src="../images/cloud/catalogue.mp4" type="video/mp4"></video></div>
   <figcaption>Fig. 17 — The service catalogue, opened from the grid icon in the shared top bar: recent and favourite services first, then every service in familiar categories, from compute and storage to AI/ML and security. It's the same on every service.</figcaption>
 </figure>
+
+<section class="narrow sec tight">
+  <h2>Signing in to the cloud platform, not around it <span class="st st-wip">In development</span></h2>
+  <p>Until now, every customer reached the cloud console through Airtel Thanks for Business single sign-on. Cloud users had to go through another product's login before they could reach the platform they actually came for.</p>
+  <p>The new sign-in gives the cloud platform its own front door, with a route for each kind of client: those with a company directory, and those without one.</p>
+  <ol class="path">
+    <li><span class="k">Before</span><span class="s"><span>Sign in to Airtel Thanks for Business</span><span>single sign-on hand-off</span><span>reach the cloud console</span></span></li>
+    <li class="after"><span class="k">Directory</span><span class="s"><span>Open the company's SSO link</span><span>sign in with the company directory</span><span>land in the console</span></span></li>
+    <li class="after"><span class="k">Others</span><span class="s"><span>Open the cloud sign-in page</span><span>enter login with a password or OTP</span><span>land in the console</span></span></li>
+  </ol>
+  <p>Fig. 1 shows the second route: email OTP, then choosing a tenant, cell and role.</p>
+</section>
 
 <section class="narrow sec tight">
   <h2>From a component library to a shared micro-frontend</h2>
