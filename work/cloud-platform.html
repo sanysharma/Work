@@ -256,27 +256,9 @@
   </div>
   <figcaption>Fig. 7 — The principle the team aligned on, and the brief it set for the Assurance redesign.</figcaption>
 </figure>
-<section class="stack-figs">
-  <figure>
-    <div class="ph top white" style="aspect-ratio:1440/1000"><img src="../images/cloud/assurance-funnel.jpg" alt="Support home: how can we help you, with guided options" loading="lazy"></div>
-    <figcaption>Fig. 8 — Describe the problem: support starts with "How can we help?", not a ticket form.</figcaption>
-  </figure>
-  <figure>
-    <div class="ph top white" style="aspect-ratio:1440/960"><img src="../images/cloud/assurance-guided-video.jpg" alt="Guided video to resolve a server outage before raising a ticket" loading="lazy"></div>
-    <figcaption>Fig. 9 — Suggested solutions: guided steps and articles before escalation.</figcaption>
-  </figure>
-  <figure>
-    <div class="ph top white" style="aspect-ratio:1600/898"><img src="../images/cloud/assurance-submit.jpg" alt="Raise a request form: subject, description, attached screenshot, instance ID and timestamp, with related articles still shown below" loading="lazy"></div>
-    <figcaption>Fig. 10 — Raise a ticket if still unresolved: the customer adds detail, a screenshot, the instance ID and when it happened, so support can act without a call back. Related articles stay in view.</figcaption>
-  </figure>
-  <figure>
-    <div class="ph top white" style="aspect-ratio:1600/820"><img src="../images/cloud/assurance-tracking.jpg" alt="Request details: estimated resolution time, a tracking timeline from ticket raised to closed, and the request summary" loading="lazy"></div>
-    <figcaption>Fig. 11 — Track the issue: an estimated resolution time, a timeline from ticket raised to closed (including advisor-assisted troubleshooting), and the request summary in one place.</figcaption>
-  </figure>
-</section>
 <figure style="margin-bottom:32px">
   <div class="ph top" style="aspect-ratio:16/9"><video controls muted playsinline preload="metadata" poster="../images/cloud/assurance-flow-poster.jpg" aria-label="Walkthrough of creating a support case in Airtel Cloud Assurance"><source src="../images/cloud/assurance-flow.mp4" type="video/mp4"></video></div>
-  <figcaption>Fig. 12 — The support journey end to end. The customer describes the issue in a few fields and the system suggests a summary of fixes from the knowledge base, with the full article and a video guide. If that doesn't solve it, they continue, add details and raise the case, which then appears in their case list and on its own tracking page. Emails and contact details are blurred.</figcaption>
+  <figcaption>Fig. 8 — The support journey end to end. The customer describes the issue in a few fields and the system suggests a summary of fixes from the knowledge base, with the full article and a video guide. If that doesn't solve it, they continue, add details and raise the case, which then appears in their case list and on its own tracking page. Emails and contact details are blurred.</figcaption>
 </figure>
 
 <section class="narrow sec tight">
@@ -290,7 +272,7 @@
       <li class="child"><span class="bl">Continued towards a ticket</span><span class="track"><span class="fill" style="--v:49%"></span></span><span class="val">48–50</span></li>
       <li class="apart"><span class="bl">Didn't click an article · outcome not measured</span><span class="track"><span class="fill mute" style="--v:27%"></span></span><span class="val">27</span></li>
     </ul>
-    <figcaption style="margin-top:14px">Fig. 13 — Of 100 users entering the ticket flow. The 27 non-clickers are shown separately; their outcomes were not established by this measurement.</figcaption>
+    <figcaption style="margin-top:14px">Fig. 9 — Of 100 users entering the ticket flow. The 27 non-clickers are shown separately; their outcomes were not established by this measurement.</figcaption>
   </figure>
   <p>Separately, support data showed approximately 30% fewer tickets in April–May 2026 compared with the preceding period, following the new Assurance experience's launch in March 2026. The original target was a 10% reduction.</p>
   <p>These are two different signals: the article interaction data shows how customers used the new flow, while the support data shows the overall change in ticket volume. The latter is an observed outcome after launch, not proof that the redesign alone caused the reduction.</p>
@@ -304,40 +286,40 @@
   <p>KMS started with raw product and vendor information, without an established user experience. I benchmarked other cloud providers and drafted the first flow, including the choices between Software, HSM, Bring Your Own Key and Hold Your Own Key. The partner later adopted this flow in the platform.</p>
   <h3>CSPM — shifting from reporting to decision support</h3>
   <p>The external team had built the posture-monitoring experience. I evaluated it against Azure Defender and Google Security Command Center across five personas.</p>
+  <ul class="persona-list" aria-label="The five CSPM personas and what each needs">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Security teams</b><em>Prioritise and fix</em>Critical CVEs, patch schedules, threat intel</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><span><b>DevOps teams</b><em>Plain-language explanations</em>Code context, upgrade paths, dependency impact</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><span><b>Compliance and audit</b><em>Audit-ready evidence, always</em>Automated reports, compliance score, SOC 2 / ISO</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><b>Executives</b><em>Risk in business terms</em>Strategic KPIs, posture against cost, business impact</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M8.5 11h5"/></svg><span><b>Incident responders</b><em>The full picture to investigate</em>Correlated logs, threat flow, root cause</span></li>
+  </ul>
   <p>The evaluation highlighted a key gap: users could see security findings, but the experience needed to help them understand what to prioritise and why.</p>
   <p>I documented the findings and recommended changes to make the experience more actionable. The resulting improvements were implemented in the live product.</p>
 </section>
-<section class="grid-2" style="margin-bottom:32px">
-  <figure>
-    <span class="vis-k">Visual 04 · Influence — KMS and CSPM</span>
-    <div class="ph r-43 top"><img src="../images/cloud/kms-key-types.jpg" alt="KMS screen choosing between Software, HSM, BYOK and HYOK keys" loading="lazy"></div>
-    <figcaption>Fig. 14 — KMS: the key-source selection flow. <em>Placeholder: add the remaining flow screens.</em></figcaption>
-  </figure>
-  <figure>
-    <span class="vis-k" aria-hidden="true">&nbsp;</span>
-    <div class="ph r-43 contain white"><img src="../images/cloud/cspm-personas.jpg" alt="Five CSPM personas: security, DevOps, compliance, executives, incident responders" loading="lazy"></div>
-    <figcaption>Fig. 15 — CSPM: the five personas it had to serve.</figcaption>
-  </figure>
-</section>
+<figure style="margin-bottom:32px">
+  <span class="vis-k">Visual 04 · Influence — KMS and CSPM</span>
+  <div class="ph r-43 top"><img src="../images/cloud/kms-key-types.jpg" alt="KMS screen choosing between Software, HSM, BYOK and HYOK keys" loading="lazy"></div>
+    <figcaption>Fig. 10 — KMS: the key-source selection flow. <em>Placeholder: add the remaining flow screens.</em></figcaption>
+</figure>
 <figure style="margin-bottom:32px">
   <div class="ph r-wide top"><img src="../images/cloud/cspm-findings-after.jpg" alt="Redesigned CSPM findings page" loading="lazy"></div>
-  <figcaption>Fig. 16 — CSPM findings, prioritised for action, now live. <em>Placeholder: add callouts on how prioritisation is shown.</em></figcaption>
+  <figcaption>Fig. 11 — CSPM findings, prioritised for action, now live. <em>Placeholder: add callouts on how prioritisation is shown.</em></figcaption>
 </figure>
 
 <section class="narrow sec tight">
   <h3>Cost Analyser and CloudFerry — improving what already existed</h3>
   <p>Internal developers approached me after building these tools. I reviewed the experiences, benchmarked comparable cloud products and recommended improvements to their information architecture and workflows. These improvements are live in both products.</p>
   <h3>Price Calculator — designing with the engineering team</h3>
-  <p>For the Price Calculator, my team led the experience design and worked with internal developers to translate the product direction into a working service. It's live: <a href="https://estimator.cloud.airtel.in/calculator/" target="_blank" rel="noopener">try the Price Calculator ↗</a></p>
+  <p>For the Price Calculator, my team led the experience design and worked with internal developers to translate the product direction into a working service. Unlike the rest of the console, it's public, so you can try it without an account: <a href="https://estimator.cloud.airtel.in/calculator/" target="_blank" rel="noopener">open the Price Calculator ↗</a></p>
 </section>
 <section class="grid-2 gap-fig">
   <figure>
     <div class="ph r-43 top"><img src="../images/cloud/cost-analyser.jpg" alt="Cost Analyser with rebuilt navigation" loading="lazy"></div>
-    <figcaption>Fig. 17 — Cost Analyser, with the proposed information architecture, live.</figcaption>
+    <figcaption>Fig. 12 — Cost Analyser, with the proposed information architecture, live.</figcaption>
   </figure>
   <figure>
-    <a class="live-card r-43" href="https://estimator.cloud.airtel.in/calculator/" target="_blank" rel="noopener"><span class="st st-live">Live</span><b>Price Calculator</b><span>Estimate what a set-up will cost before you buy it.</span><span class="go">Open the calculator ↗</span></a>
-    <figcaption>Fig. 18 — Price Calculator, live at estimator.cloud.airtel.in.</figcaption>
+    <a class="live-card r-43" href="https://estimator.cloud.airtel.in/calculator/" target="_blank" rel="noopener"><span class="st st-live">Public · no sign-in</span><b>Price Calculator</b><span>Estimate what a set-up will cost before you buy it.</span><span class="go">Open the calculator ↗</span></a>
+    <figcaption>Fig. 13 — Price Calculator: open to anyone at estimator.cloud.airtel.in, no account needed.</figcaption>
   </figure>
 </section>
 <section class="narrow sec tight">
@@ -354,7 +336,7 @@
     <span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
     <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the old and new CloudFerry migrations page">
   </div>
-  <figcaption>Fig. 19 — Drag to compare. Before: the first migrations page asked you to pick a tenant and project from a filter, then showed "No Data present". After: a clear empty state, search and filters by source, target and status, and a direct way to start a migration or read the guide.</figcaption>
+  <figcaption>Fig. 14 — Drag to compare. Before: the first migrations page asked you to pick a tenant and project from a filter, then showed "No Data present". After: a clear empty state, search and filters by source, target and status, and a direct way to start a migration or read the guide.</figcaption>
 </figure>
 <figure class="scroll-fig gap-fig">
   <div class="sf-frame">
@@ -366,7 +348,7 @@
     <div class="sf-fade" aria-hidden="true"></div>
     <span class="sf-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Scroll the screen</span>
   </div>
-  <figcaption>Fig. 20 — The migration overview I proposed and designed: failed migrations surface first with "Review &amp; retry", then migration counts, where servers came from (cloud provider and operating system), and success rates by tenant and cell. Scroll the screen; the top bar and side nav stay fixed, as in the product.</figcaption>
+  <figcaption>Fig. 15 — The migration overview I proposed and designed: failed migrations surface first with "Review &amp; retry", then migration counts, where servers came from (cloud provider and operating system), and success rates by tenant and cell. Scroll the screen; the top bar and side nav stay fixed, as in the product.</figcaption>
 </figure>
 
 <!-- ============ ACT 3 ============ -->
@@ -405,7 +387,7 @@
       <p>Services keep their own workflows and permissions; customers discover, read and get help the same way everywhere.</p>
     </div>
   </div>
-  <figcaption>Fig. 21 — Before and after: what changed between the tools, and what didn't.</figcaption>
+  <figcaption>Fig. 16 — Before and after: what changed between the tools, and what didn't.</figcaption>
 </figure>
 
 <section class="narrow sec tight">
@@ -422,7 +404,7 @@
 <figure class="gap-fig">
   <span class="vis-k">Visual 05 · Unify — service catalogue</span>
   <div class="ph top" style="aspect-ratio:16/9"><video controls muted playsinline preload="metadata" poster="../images/cloud/catalogue-poster.jpg" aria-label="Opening the Airtel Cloud service catalogue from the top bar"><source src="../images/cloud/catalogue.mp4" type="video/mp4"></video></div>
-  <figcaption>Fig. 22 — The service catalogue, opened from the grid icon in the shared top bar: recent and favourite services first, then every service in familiar categories, from compute and storage to AI/ML and security. It's the same on every service.</figcaption>
+  <figcaption>Fig. 17 — The service catalogue, opened from the grid icon in the shared top bar: recent and favourite services first, then every service in familiar categories, from compute and storage to AI/ML and security. It's the same on every service.</figcaption>
 </figure>
 
 <section class="narrow sec tight">
@@ -436,7 +418,7 @@
 <figure style="margin-bottom:32px">
   <span class="vis-k">Visual 06 · Unify — shared foundation</span>
   <div class="slot r-wide"><span class="slot-k">Placeholder · component inventory</span><b>Actual design-system components</b><p>Navigation, forms, tables, buttons and feedback patterns, ideally shown reused across two or three different services.</p></div>
-  <figcaption>Fig. 23 — The shared component library.</figcaption>
+  <figcaption>Fig. 18 — The shared component library.</figcaption>
 </figure>
 <figure class="gap-fig">
   <div class="chain" role="img" aria-label="The design component library and patterns, created by Sunny, informed the shared micro-frontend built by internal engineering, which every new service starts from; existing tools migrate over time.">
@@ -446,7 +428,7 @@
     <div class="arr" aria-hidden="true">→</div>
     <div class="node"><small>Services</small><b>New services start here</b><span>Existing tools move over progressively. ~30–50% less front-end effort (developer's estimate).</span></div>
   </div>
-  <figcaption>Fig. 24 — How the design library informed the engineering-built shared front end.</figcaption>
+  <figcaption>Fig. 19 — How the design library informed the engineering-built shared front end.</figcaption>
 </figure>
 
 <section class="narrow sec tight">
@@ -480,7 +462,7 @@
   <figure>
     <span class="vis-k">Visual 07 · Own — IAM and Observability</span>
     <div class="slot r-43"><span class="slot-k">Placeholder · restrained preview</span><b>IAM, or the Cloud roadmap</b><p>One image: the service ecosystem or roadmap with IAM and Observability highlighted as the next capabilities. Don't repeat the IAM case study.</p></div>
-    <figcaption>Fig. 25 — What comes next on the shared foundation.</figcaption>
+    <figcaption>Fig. 20 — What comes next on the shared foundation.</figcaption>
   </figure>
   <div style="align-self:end;margin-bottom:34px">
     <a class="link-card" href="identity-access.html#top"><span><small>Case study 03 · in development</small><b>Access, without the headache</b></span><span class="go" aria-hidden="true">→</span></a>
