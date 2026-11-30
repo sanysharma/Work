@@ -417,8 +417,25 @@
 </section>
 <figure style="margin-bottom:32px">
   <span class="vis-k">Visual 06 · Unify — shared foundation</span>
-  <div class="slot r-wide"><span class="slot-k">Placeholder · component inventory</span><b>Actual design-system components</b><p>Navigation, forms, tables, buttons and feedback patterns, ideally shown reused across two or three different services.</p></div>
-  <figcaption>Fig. 18 — The shared component library.</figcaption>
+  <div class="reuse-fig">
+    <div class="ru-row">
+      <div class="ru-k"><b>Service navigation</b><span>The same dark side nav on every service: the service name, a tenant switcher and a cell switcher, then that service's own pages.</span></div>
+      <div class="ru-navs">
+        <div class="ru-nav"><img src="../images/cloud/reuse-nav-cost.jpg" alt="Cost Analyser side navigation with tenant and cell switcher" loading="lazy"><span class="ru-svc">Cost Analyser</span></div>
+        <div class="ru-nav"><img src="../images/cloud/reuse-nav-cspm.jpg" alt="CSPM side navigation with tenant and cell switcher" loading="lazy"><span class="ru-svc">CSPM</span></div>
+        <div class="ru-nav"><img src="../images/cloud/reuse-nav-cf.jpg" alt="CloudFerry side navigation with tenant and cell switcher" loading="lazy"><span class="ru-svc">CloudFerry</span></div>
+      </div>
+    </div>
+    <div class="ru-row">
+      <div class="ru-k"><b>Search and filters</b><span>One pattern for narrowing a list: date, search or keyword first, then dropdown filters in the same order and style.</span></div>
+      <div class="ru-strips">
+        <div class="ru-strip"><span class="ru-svc">Cost Analyser</span><img src="../images/cloud/reuse-filter-cost.jpg" alt="Cost Analyser search and filter bar" loading="lazy"></div>
+        <div class="ru-strip"><span class="ru-svc">CSPM</span><img src="../images/cloud/reuse-filter-cspm.jpg" alt="CSPM search and filter bar" loading="lazy"></div>
+        <div class="ru-strip"><span class="ru-svc">CloudFerry</span><img src="../images/cloud/reuse-filter-cf.jpg" alt="CloudFerry search and filter bar" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>Fig. 18 — The same components, cropped from three services built by different teams: Cost Analyser, CSPM and CloudFerry. Tenant names are replaced with "Acme Corp".</figcaption>
 </figure>
 <figure class="gap-fig">
   <div class="chain" role="img" aria-label="The design component library and patterns, created by Sunny, informed the shared micro-frontend built by internal engineering, which every new service starts from; existing tools migrate over time.">

@@ -340,3 +340,16 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 .persona-list svg { flex: 0 0 auto; width: 36px; height: 36px; padding: 8px; border-radius: 10px; color: var(--ink); background: color-mix(in srgb, var(--ink) 11%, transparent); }
 .persona-list b { display: block; color: var(--ink-text); font-weight: 600; font-size: 15.5px; }
 .persona-list em { display: block; font-style: normal; color: var(--muted-2); margin-bottom: 2px; }
+/* ---- Cloud: component reuse figure ---- */
+.reuse-fig { border: 1px solid var(--hair); border-radius: 16px; background: var(--panel); padding: clamp(18px, 3vw, 32px); display: grid; gap: 28px; }
+.ru-row { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.ru-row + .ru-row { padding-top: 28px; border-top: 1px solid var(--hair); }
+.ru-k b { display: block; font-size: 16px; font-weight: 600; margin-bottom: 6px; color: var(--ink-text); }
+.ru-k span { display: block; max-width: 620px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.ru-navs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ru-nav img, .ru-strip img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--hair); }
+.ru-svc { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--ink); background: color-mix(in srgb, var(--ink) 10%, transparent); padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+.ru-strips { display: grid; gap: 12px; }
+.ru-strip { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; }
+.ru-strip .ru-svc { margin: 0; justify-self: start; }
+@media (max-width: 760px) { .ru-navs { gap: 8px; } .ru-svc { font-size: 11px; padding: 2px 7px; } .ru-strip { grid-template-columns: 1fr; gap: 6px; } }
