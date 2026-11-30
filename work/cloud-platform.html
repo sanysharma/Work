@@ -181,7 +181,7 @@
         <tr><td>Key Management (KMS)</td><td>Partner</td><td>Started from raw product information, benchmarked other providers and drafted the first key-management flow, later adopted by the partner.</td></tr>
         <tr><td>CSPM</td><td>External team</td><td>Evaluated the product across five personas, identified experience gaps and recommended improvements that were implemented.</td></tr>
         <tr><td>Cost Analyser</td><td>Internal developers</td><td>Recommended UX and information-architecture improvements after the initial product was built.</td></tr>
-        <tr><td>CloudFerry</td><td>Internal developers</td><td>Worked with the team on migration experience improvements and new UX ideas.</td></tr>
+        <tr><td>CloudFerry</td><td>Internal developers</td><td>Proposed and designed a migration overview the product didn't have, and reworked the migrations page.</td></tr>
         <tr><td>Price Calculator</td><td>My team + internal developers</td><td>Led the experience design and worked with developers to bring the product to life.</td></tr>
         <tr><td>Service documentation</td><td>Internal platform work</td><td>Created a reusable documentation template and Airtel Cloud overview structure.</td></tr>
       </tbody>
@@ -310,6 +310,22 @@
     <figcaption>Fig. 18 — Price Calculator, live at estimator.cloud.airtel.in.</figcaption>
   </figure>
 </section>
+<section class="narrow sec tight">
+  <h3>CloudFerry — an overview the product didn't have</h3>
+  <p>CloudFerry moves customers' servers onto Airtel Cloud. Its first version opened on an empty migrations list: nothing appeared until you chose a tenant and project from a filter, and there was no view of how migrations were going overall.</p>
+  <p>I proposed a migration overview and designed it, along with a reworked migrations page. The overview puts failed migrations first, with a way to review and retry them, then the numbers, where servers are coming from, and success by tenant and cell. The migrations page now says plainly when nothing is running, offers to start a migration and links to the guide.</p>
+</section>
+<figure class="gap-fig">
+  <div class="cmp" style="aspect-ratio:1440/837">
+    <img src="../images/cloud/cf-ba-after.jpg" alt="After: Active Migrations with search, filters by source, target and status, and an empty state that explains there are no active migrations, with Start New Migration and a link to the migration guide" loading="lazy">
+    <img class="cmp-before" src="../images/cloud/cf-ba-before.jpg" alt="Before: the first Migration page, with an instruction to pick a tenant and project from a filter, and a table reading No Data present" loading="lazy">
+    <span class="cmp-tag l">Before</span><span class="cmp-tag r">After</span>
+    <span class="cmp-line" aria-hidden="true"></span>
+    <span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the old and new CloudFerry migrations page">
+  </div>
+  <figcaption>Fig. 19 — Drag to compare. Before: the first migrations page asked you to pick a tenant and project from a filter, then showed "No Data present". After: a clear empty state, search and filters by source, target and status, and a direct way to start a migration or read the guide.</figcaption>
+</figure>
 <figure class="scroll-fig gap-fig">
   <div class="sf-frame">
     <div class="sf-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sf-title">CloudFerry · migration overview</span><a class="sf-open" href="../images/cloud/cf-full.jpg" target="_blank" rel="noopener">Full size ↗</a><span class="sf-progress" aria-hidden="true"></span></div>
@@ -320,7 +336,7 @@
     <div class="sf-fade" aria-hidden="true"></div>
     <span class="sf-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Scroll the screen</span>
   </div>
-  <figcaption>Fig. 19 — CloudFerry, the migration service: failed migrations surface first with "Review &amp; retry", then migration counts, where servers came from (cloud provider and operating system), and success rates by tenant and cell. Scroll the screen; the top bar and side nav stay fixed, as in the product.</figcaption>
+  <figcaption>Fig. 20 — The migration overview I proposed and designed: failed migrations surface first with "Review &amp; retry", then migration counts, where servers came from (cloud provider and operating system), and success rates by tenant and cell. Scroll the screen; the top bar and side nav stay fixed, as in the product.</figcaption>
 </figure>
 
 <!-- ============ ACT 3 ============ -->
@@ -359,7 +375,7 @@
       <p>Services keep their own workflows and permissions; customers discover, read and get help the same way everywhere.</p>
     </div>
   </div>
-  <figcaption>Fig. 20 — Before and after: what changed between the tools, and what didn't.</figcaption>
+  <figcaption>Fig. 21 — Before and after: what changed between the tools, and what didn't.</figcaption>
 </figure>
 
 <section class="narrow sec tight">
@@ -376,7 +392,7 @@
 <figure class="gap-fig">
   <span class="vis-k">Visual 05 · Unify — service catalogue</span>
   <div class="ph top" style="aspect-ratio:16/9"><video controls muted playsinline preload="metadata" poster="../images/cloud/catalogue-poster.jpg" aria-label="Opening the Airtel Cloud service catalogue from the top bar"><source src="../images/cloud/catalogue.mp4" type="video/mp4"></video></div>
-  <figcaption>Fig. 21 — The service catalogue, opened from the grid icon in the shared top bar: recent and favourite services first, then every service in familiar categories, from compute and storage to AI/ML and security. It's the same on every service.</figcaption>
+  <figcaption>Fig. 22 — The service catalogue, opened from the grid icon in the shared top bar: recent and favourite services first, then every service in familiar categories, from compute and storage to AI/ML and security. It's the same on every service.</figcaption>
 </figure>
 
 <section class="narrow sec tight">
@@ -390,7 +406,7 @@
 <figure style="margin-bottom:32px">
   <span class="vis-k">Visual 06 · Unify — shared foundation</span>
   <div class="slot r-wide"><span class="slot-k">Placeholder · component inventory</span><b>Actual design-system components</b><p>Navigation, forms, tables, buttons and feedback patterns, ideally shown reused across two or three different services.</p></div>
-  <figcaption>Fig. 22 — The shared component library.</figcaption>
+  <figcaption>Fig. 23 — The shared component library.</figcaption>
 </figure>
 <figure class="gap-fig">
   <div class="chain" role="img" aria-label="The design component library and patterns, created by Sunny, informed the shared micro-frontend built by internal engineering, which every new service starts from; existing tools migrate over time.">
@@ -400,7 +416,7 @@
     <div class="arr" aria-hidden="true">→</div>
     <div class="node"><small>Services</small><b>New services start here</b><span>Existing tools move over progressively. ~30–50% less front-end effort (developer's estimate).</span></div>
   </div>
-  <figcaption>Fig. 23 — How the design library informed the engineering-built shared front end.</figcaption>
+  <figcaption>Fig. 24 — How the design library informed the engineering-built shared front end.</figcaption>
 </figure>
 
 <section class="narrow sec tight">
@@ -434,7 +450,7 @@
   <figure>
     <span class="vis-k">Visual 07 · Own — IAM and Observability</span>
     <div class="slot r-43"><span class="slot-k">Placeholder · restrained preview</span><b>IAM, or the Cloud roadmap</b><p>One image: the service ecosystem or roadmap with IAM and Observability highlighted as the next capabilities. Don't repeat the IAM case study.</p></div>
-    <figcaption>Fig. 24 — What comes next on the shared foundation.</figcaption>
+    <figcaption>Fig. 25 — What comes next on the shared foundation.</figcaption>
   </figure>
   <div style="align-self:end;margin-bottom:34px">
     <a class="link-card" href="identity-access.html#top"><span><small>Case study 03 · in development</small><b>Access, without the headache</b></span><span class="go" aria-hidden="true">→</span></a>
