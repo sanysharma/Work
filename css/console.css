@@ -296,3 +296,12 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 .cmp input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 100vh; }
 .cmp input[type=range]::-moz-range-thumb { width: 44px; height: 100vh; border: 0; }
 .cmp:has(input:focus-visible) .cmp-knob { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* link card to a live product */
+.live-card { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 24px clamp(18px, 3vw, 32px); border: 1px solid var(--hair); border-radius: 12px;
+  background: radial-gradient(80% 90% at 0% 0%, color-mix(in srgb, var(--ink) 9%, transparent), transparent 70%), var(--panel); color: var(--ink-text); text-decoration: none; transition: border-color .15s, transform .15s; }
+.live-card:hover { border-color: var(--ink); text-decoration: none; transform: translateY(-2px); }
+.live-card .st { align-self: flex-start; }
+.live-card b { font-weight: 600; font-size: 22px; letter-spacing: -0.01em; }
+.live-card span { color: var(--muted-2); font-size: 15.5px; line-height: 1.45; }
+.live-card .go { color: var(--ink); font: 500 14px var(--mono); margin-top: 4px; }
+@media (max-width: 640px) { .live-card.r-43 { aspect-ratio: auto; min-height: 190px; } }
