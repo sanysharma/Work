@@ -122,15 +122,15 @@ main{position:relative;z-index:1;padding-top:calc(var(--bar) + env(safe-area-ins
 
 /* ---------- work list ---------- */
 .work{position:relative;padding-bottom:40px}
-.bgword{position:sticky;top:calc(var(--bar) + 4vh);height:0;overflow:visible;pointer-events:none;z-index:0}
-.bgword span{display:block;font-weight:800;font-size:clamp(140px,24vw,360px);line-height:.8;letter-spacing:-.06em;color:var(--faint);white-space:nowrap;transform:translateX(var(--shift,0px));user-select:none}
+.bgword{position:fixed;inset:0;display:flex;align-items:center;overflow:hidden;pointer-events:none;z-index:-1}
+.bgword span{display:block;font-weight:800;font-size:78vh;line-height:1;will-change:transform;letter-spacing:-.06em;color:var(--faint);white-space:nowrap;transform:translateX(var(--shift,0px));user-select:none}
 .work-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 18px}
 .work-head h2{margin:0;font-weight:500;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em}
 
 .list{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;list-style:none;margin:0;padding:0}
 
 .row{--hue:var(--blue);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:20px 28px;align-items:start;
-  padding:30px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 85%,transparent);
+  padding:30px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 45%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   text-decoration:none;position:relative;overflow:hidden;transition:border-color .3s,background .3s,opacity .25s linear;opacity:var(--dim,1)}
 .row[data-hue=violet]{--hue:var(--violet)} .row[data-hue=teal]{--hue:var(--teal)} .row[data-hue=blue]{--hue:var(--blue)}
 .row::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--hue);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -169,7 +169,7 @@ main{position:relative;z-index:1;padding-top:calc(var(--bar) + env(safe-area-ins
 .shot.model .scope{margin-bottom:22px}.shot.signal{padding-bottom:44px}
 .read{display:none;font:13px var(--mono);color:var(--hue)}
 @media (hover:hover){
-  .row:hover,.row:focus-visible{border-color:color-mix(in srgb,var(--hue) 55%,var(--line));background:color-mix(in srgb,var(--hue) 5%,var(--panel))}
+  .row:hover,.row:focus-visible{border-color:color-mix(in srgb,var(--hue) 55%,var(--line));background:color-mix(in srgb,color-mix(in srgb,var(--hue) 8%,var(--panel)) 60%,transparent)}
   .row:hover::after,.row:focus-visible::after{transform:scaleX(1)}
   .row:hover .num,.row:focus-visible .num{transform:translateX(-14px);opacity:0}
   .row:hover .row-main,.row:focus-visible .row-main{transform:translateX(-30px)}
@@ -220,8 +220,8 @@ main{position:relative;z-index:1;padding-top:calc(var(--bar) + env(safe-area-ins
   background:radial-gradient(38% 42% at 100% 35%,rgba(120,92,255,.30),transparent 72%),radial-gradient(34% 40% at 0% 75%,rgba(70,110,255,.24),transparent 72%)}}
 :root[data-theme="dark"] .work::before{content:"";position:absolute;inset:-60px -12vw;z-index:0;pointer-events:none;
   background:radial-gradient(38% 42% at 100% 35%,rgba(120,92,255,.30),transparent 72%),radial-gradient(34% 40% at 0% 75%,rgba(70,110,255,.24),transparent 72%)}
-@media (hover:hover) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .row:hover{background:linear-gradient(115deg,color-mix(in srgb,var(--blue) 9%,var(--panel)),color-mix(in srgb,var(--violet) 14%,var(--panel)))}}
-@media (hover:hover){:root[data-theme="dark"] .row:hover{background:linear-gradient(115deg,color-mix(in srgb,var(--blue) 9%,var(--panel)),color-mix(in srgb,var(--violet) 14%,var(--panel)))}}
+@media (hover:hover) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .row:hover{background:linear-gradient(115deg,color-mix(in srgb,color-mix(in srgb,var(--blue) 12%,var(--panel)) 60%,transparent),color-mix(in srgb,color-mix(in srgb,var(--violet) 18%,var(--panel)) 60%,transparent))}}
+@media (hover:hover){:root[data-theme="dark"] .row:hover{background:linear-gradient(115deg,color-mix(in srgb,color-mix(in srgb,var(--blue) 12%,var(--panel)) 60%,transparent),color-mix(in srgb,color-mix(in srgb,var(--violet) 18%,var(--panel)) 60%,transparent))}}
 
 /* ---------- contact ---------- */
 .contact{padding-block:140px 120px;text-align:center;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -372,7 +372,7 @@ h2 .sel .hd{width:7px;height:7px}h2 .sel .tl{left:-4px;top:-4px}h2 .sel .tr{righ
       </section>
       <div class="connector" aria-hidden="true"></div>
       <section class="work" aria-labelledby="h-sel">
-        <div class="bgword" aria-hidden="true"><span>platforms</span></div>
+        <div class="bgword" aria-hidden="true"><span>portfolio</span></div>
         <div class="work-head"><h2 id="h-sel">Selected <span class="sel">work<i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i></span></h2><a class="more" href="#work">All work, incl. side projects →</a></div>
         <ol class="list">
         <li><a class="row" data-hue="violet" href="work/ai-campaign-manager.html">
@@ -610,7 +610,8 @@ h2 .sel .hd{width:7px;height:7px}h2 .sel .tl{left:-4px;top:-4px}h2 .sel .tr{righ
     var vh = innerHeight, y = scrollY;
     if (!reduce){
       if (conn){ var cr = conn.getBoundingClientRect(); conn.style.setProperty('--grow', Math.max(.05, Math.min(1, (vh - cr.top) / (vh*.6))).toFixed(3)); }
-      if (word) word.style.setProperty('--shift', (-y*0.25 + 200).toFixed(1)+'px');
+      if (word){ var maxY = Math.max(1, document.documentElement.scrollHeight - vh), travel = word.scrollWidth - innerWidth + 120;
+        word.style.setProperty('--shift', (40 - Math.min(1, y/maxY)*travel).toFixed(1)+'px'); }
     }
     if (dimOn){
       rows.forEach(function(r){
