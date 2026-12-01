@@ -359,3 +359,9 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 .mf-arrow { font-size: 24px; color: var(--ink); }
 .managed-fig .ru-svc { margin-top: 10px; }
 @media (max-width: 760px) { .managed-fig { grid-template-columns: 1fr; } .mf-nav img { max-height: 320px; width: auto; } .mf-arrow { transform: rotate(90deg); justify-self: center; } }
+
+/* ---- one corner radius for every image, video and screen frame ---- */
+:root { --media-r: 12px; }
+.ph, .shot-fig img, .sf-frame, .cmp, img.diagram, .ru-nav img, .ru-strip img, .managed-fig img,
+.proto, .lb-stage img, .lb-stage video, .zoomable.img-z::after { border-radius: var(--media-r) !important; }
+.ph { overflow: hidden; }

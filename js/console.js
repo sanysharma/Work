@@ -71,7 +71,8 @@
   }
   function close() {
     var v = stage.querySelector('video');
-    if (v && srcVideo) { try { srcVideo.currentTime = v.currentTime; } catch (e) {} v.pause(); }
+    if (v) v.pause();
+    if (srcVideo) srcVideo.load(); // back to the first-frame poster
     lb.classList.remove('open'); document.documentElement.classList.remove('lb-lock'); stage.innerHTML = ''; srcVideo = null;
     if (last && last.focus) last.focus();
   }
@@ -120,3 +121,8 @@
     r.addEventListener('input', set); set();
   });
 })();
+
+// When a figure video finishes, return it to its first-frame poster.
+document.querySelectorAll('figure video').forEach(function (v) {
+  v.addEventListener('ended', function () { v.load(); });
+});
