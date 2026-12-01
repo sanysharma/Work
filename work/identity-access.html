@@ -215,6 +215,19 @@
   </ul>
 </section>
 
+<section class="narrow sec tight">
+  <span class="kicker">AI as a tool, not the designer</span>
+  <h2>How I directed the AI</h2>
+  <p>The prototype was built in Gemini CLI over 200+ prompts across five months. The AI wrote the code; the model, the structure and every decision stayed with me. Four moments from the actual prompt history:</p>
+  <div class="ai-moments">
+    <article class="aim"><span class="aim-d">22 → 29 Jul</span><h3>A tree becomes rows</h3><blockquote>“Change tree structure to listing view: Account › Cell › Permission set. Clicking an account shows its cells; clicking a cell shows its permission sets.”</blockquote><p>A week earlier I had asked for a tree. Once search had to show matching accounts and cells together, the tree broke, so I moved it to expandable rows.</p></article>
+    <article class="aim"><span class="aim-d">12 Aug</span><h3>Telling the AI not to guess</h3><blockquote>“If you find any contradiction, ambiguity, missing information, or misalignment between my requirements and the MD files, stop and ask me before implementing that part. Do not silently resolve conflicts based on assumptions or general IAM/AWS knowledge.”</blockquote><p>Before handing over the PM’s notes, I set the rule: gaps come back to me as questions, not as the model’s best guess.</p></article>
+    <article class="aim"><span class="aim-d">26 Aug</span><h3>Catching an overreach</h3><blockquote>“STOP. Restore scope and undo unintended changes. The previous prompt was intended to apply only to the Permission Sets page. Restore Users & Groups to its previous state and make no other changes.”</blockquote><p>The AI had rewritten a module I hadn’t asked it to touch. I reviewed every change, caught it, and rolled it back before going on.</p></article>
+    <article class="aim"><span class="aim-d">25 Aug → 1 Sep</span><h3>Two Homes become one</h3><blockquote>“Instead of maintaining two separate Home pages, create one common IAM Home page that dynamically adapts its information, content, actions and data based on the user’s persona and access level.”</blockquote><p>I had built separate Admin and Cloud-user Homes. When the product decision changed, I had the AI merge them from what already existed, not rebuild, into one Overview trimmed by persona.</p></article>
+  </div>
+  <p class="aim-note">Prompts are quoted from my Gemini CLI history, lightly edited for typos and length.</p>
+</section>
+
 <figure class="proto-fig gap-fig">
   <span class="vis-k">Try it · interactive prototype</span>
   <div class="proto" data-src="prototypes/iam.html" data-w="1440" data-h="900">
