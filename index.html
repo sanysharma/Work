@@ -180,8 +180,9 @@ main{position:relative;z-index:1;padding-top:calc(var(--bar) + env(safe-area-ins
 @media (max-width:1080px){.row{grid-template-columns:44px minmax(0,1fr)}.media{grid-column:2}.shot{height:auto;aspect-ratio:16/9}}
 @media (max-width:640px){.impact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+.media .ghost{display:none}
 /* ---------- work rows: on card hover the screen appears on the right, card-height, rising 80px above the card;
-   hovering the screen itself tilts it back in 3D with a stepped trail of copies ---------- */
+   hovering the screen itself turns it 15deg in 3D with a stepped trail of copies ---------- */
 @media (hover:hover) and (min-width:1081px){
   .row{grid-template-columns:44px minmax(0,1fr);overflow:visible;z-index:1}
   .row:hover,.row:focus-visible{z-index:3}
@@ -189,8 +190,8 @@ main{position:relative;z-index:1;padding-top:calc(var(--bar) + env(safe-area-ins
   .row:hover .row-main,.row:focus-visible .row-main{transform:none}
   .row:hover .num,.row:focus-visible .num{transform:none;opacity:1}
   .row-top{flex-direction:column-reverse;align-items:flex-start;gap:10px}
-  .row-title,.row-sub,.tags,.impact{max-width:400px}
-  .media{position:absolute;z-index:2;right:36px;top:-80px;height:100%;aspect-ratio:27/25;perspective:1300px;
+  .row-title{max-width:52%}
+  .media{position:absolute;z-index:2;right:36px;top:-80px;height:100%;aspect-ratio:16/9;perspective:1300px;
     opacity:0;visibility:hidden;transform:translateY(24px);
     transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s linear .3s}
   .row:hover .media,.row:focus-visible .media{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1)}
@@ -198,20 +199,20 @@ main{position:relative;z-index:1;padding-top:calc(var(--bar) + env(safe-area-ins
     transform:none;box-shadow:0 22px 44px rgba(10,12,30,.24);
     transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .4s ease}
   .row:hover .shot,.row:focus-visible .shot{transform:none;box-shadow:0 22px 44px rgba(10,12,30,.24)}
-  .media .ghost{pointer-events:none;opacity:0;overflow:hidden;border:1px solid var(--line);background:var(--panel-2)}
+  .media .ghost{display:block;pointer-events:none;opacity:0;overflow:hidden;border:1px solid var(--line);background:var(--panel-2)}
   .media .ghost img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
   /* hover the screen: tilt back and turn 30deg anti-clockwise, copies trail behind in steps */
-  .media:hover .shot{transform:rotateX(22deg) rotateZ(-30deg) scale(.9)}
+  .media:hover .shot{transform:rotateX(14deg) rotateZ(-15deg) scale(.94)}
   .media:hover .ghost{opacity:var(--go)}
-  .media:hover .ghost.g1{transform:rotateX(17.6deg) rotateZ(-24deg) scale(.92) translate3d(18px,10px,-20px);transition-delay:.04s}
-  .media:hover .ghost.g2{transform:rotateX(13.2deg) rotateZ(-18deg) scale(.94) translate3d(32px,16px,-40px);transition-delay:.08s}
-  .media:hover .ghost.g3{transform:rotateX(8.8deg) rotateZ(-12deg) scale(.96) translate3d(42px,18px,-60px);transition-delay:.12s}
-  .media:hover .ghost.g4{transform:rotateX(4.4deg) rotateZ(-6deg) scale(.98) translate3d(48px,16px,-80px);transition-delay:.16s}
+  .media:hover .ghost.g1{transform:rotateX(11.2deg) rotateZ(-12deg) scale(.95) translate3d(12px,6px,-20px);transition-delay:.04s}
+  .media:hover .ghost.g2{transform:rotateX(8.4deg) rotateZ(-9deg) scale(.96) translate3d(22px,10px,-40px);transition-delay:.08s}
+  .media:hover .ghost.g3{transform:rotateX(5.6deg) rotateZ(-6deg) scale(.97) translate3d(30px,12px,-60px);transition-delay:.12s}
+  .media:hover .ghost.g4{transform:rotateX(2.8deg) rotateZ(-3deg) scale(.98) translate3d(36px,12px,-80px);transition-delay:.16s}
   .media .shot.model,.media .shot.signal,.media .shot.mail{display:flex}
 }
 @media (hover:hover) and (min-width:1081px) and (prefers-reduced-motion:reduce){
   .media,.media .shot,.media .ghost{transition:none}
-  .media:hover .shot{transform:rotateZ(-30deg) scale(.9)}
+  .media:hover .shot{transform:rotateZ(-15deg) scale(.94)}
   .media:hover .ghost{opacity:0}
 }
 /* dark: a blue-violet glow behind the work list, and a tinted card on hover */
@@ -378,11 +379,6 @@ h2 .sel .hd{width:7px;height:7px}h2 .sel .tl{left:-4px;top:-4px}h2 .sel .tr{righ
           <span class="num">01</span>
           <span class="row-main">
             <span class="row-top"><span class="row-title">Campaigns, <em>now with a brain</em></span><span class="yr">2023 – now <span class="arrow" aria-hidden="true">↗</span></span></span>
-            <span class="row-sub">Five campaign tools became one platform, UCLM. Then we added AI that plans campaigns while a person approves every one.</span>
-            <span class="tags"><span>platform consolidation</span><span>workflow design</span><span>ai with human approval</span></span>
-            <span class="impact" aria-label="Impact"><span class="k">Impact</span>
-              <span class="m"><b>&lt;5 min</b><i>to build a campaign, down from 30+</i></span>
-            </span>
           </span>
           <span class="media"><span class="shot"><img style="object-position:left top" src="images/campaign/engagex-home.jpg" alt="EngageX home: welcome banner and the four-step launch path — set a goal, build a segment, create a template, launch a campaign" loading="lazy"></span></span>
         </a></li>
@@ -390,11 +386,6 @@ h2 .sel .hd{width:7px;height:7px}h2 .sel .tl{left:-4px;top:-4px}h2 .sel .tr{righ
           <span class="num">02</span>
           <span class="row-main">
             <span class="row-top"><span class="row-title">Cloud, <em>minus the chaos</em></span><span class="yr">2025 – now <span class="arrow" aria-hidden="true">↗</span></span></span>
-            <span class="row-sub">A cloud platform built by a partner and separate teams, made to feel like one product: 40+ services in one frame, now coming in-house.</span>
-            <span class="tags"><span>influence without authority</span><span>platform frame</span><span>design system</span></span>
-            <span class="impact" aria-label="Impact"><span class="k">Impact</span>
-              <span class="m"><b>~30%</b><i>fewer support tickets after my support redesign</i></span>
-            </span>
           </span>
           <span class="media"><span class="shot"><img style="object-position:left top" src="images/cloud/home-overview.jpg" alt="Airtel Cloud home: your cloud overview with services, uptime, security alerts and open cases" loading="lazy"></span></span>
         </a></li>
@@ -402,11 +393,6 @@ h2 .sel .hd{width:7px;height:7px}h2 .sel .tl{left:-4px;top:-4px}h2 .sel .tr{righ
           <span class="num">03</span>
           <span class="row-main">
             <span class="row-top"><span class="row-title">Access, <em>without the headache</em></span><span class="yr">2026 – now <span class="arrow" aria-hidden="true">↗</span></span></span>
-            <span class="row-sub">Identity and access management for Airtel Cloud, designed from definitions up with no PRD to start from.</span>
-            <span class="tags"><span>domain modelling</span><span>information architecture</span><span>access and trust</span></span>
-            <span class="impact goal" aria-label="Expected impact"><span class="k">Goal · not live yet</span>
-              <span class="m"><b>Unblock deals</b><i>that stalled without IAM</i></span>
-            </span>
           </span>
           <span class="media"><span class="shot model" role="img" aria-label="The access model: Provision, Define, Assign, Assume; scoped Account to Tenant to Cell"><span class="steps"><span>Provision</span><span>Define</span><span>Assign</span><span>Assume</span></span><span class="scope">Account → Tenant → <b>Cell</b></span></span></span>
         </a></li>
@@ -443,11 +429,6 @@ h2 .sel .hd{width:7px;height:7px}h2 .sel .tl{left:-4px;top:-4px}h2 .sel .tr{righ
           <span class="num">01</span>
           <span class="row-main">
             <span class="row-top"><span class="row-title">Campaigns, <em>now with a brain</em></span><span class="yr">2023 – now <span class="arrow" aria-hidden="true">↗</span></span></span>
-            <span class="row-sub">Five campaign tools became one platform, UCLM. Then we added AI that plans campaigns while a person approves every one.</span>
-            <span class="tags"><span>platform consolidation</span><span>workflow design</span><span>ai with human approval</span></span>
-            <span class="impact" aria-label="Impact"><span class="k">Impact</span>
-              <span class="m"><b>&lt;5 min</b><i>to build a campaign, down from 30+</i></span>
-            </span>
           </span>
           <span class="media"><span class="shot"><img style="object-position:left top" src="images/campaign/engagex-home.jpg" alt="EngageX home: welcome banner and the four-step launch path — set a goal, build a segment, create a template, launch a campaign" loading="lazy"></span></span>
         </a></li>
@@ -455,11 +436,6 @@ h2 .sel .hd{width:7px;height:7px}h2 .sel .tl{left:-4px;top:-4px}h2 .sel .tr{righ
           <span class="num">02</span>
           <span class="row-main">
             <span class="row-top"><span class="row-title">Cloud, <em>minus the chaos</em></span><span class="yr">2025 – now <span class="arrow" aria-hidden="true">↗</span></span></span>
-            <span class="row-sub">A cloud platform built by a partner and separate teams, made to feel like one product: 40+ services in one frame, now coming in-house.</span>
-            <span class="tags"><span>influence without authority</span><span>platform frame</span><span>design system</span></span>
-            <span class="impact" aria-label="Impact"><span class="k">Impact</span>
-              <span class="m"><b>~30%</b><i>fewer support tickets after my support redesign</i></span>
-            </span>
           </span>
           <span class="media"><span class="shot"><img style="object-position:left top" src="images/cloud/home-overview.jpg" alt="Airtel Cloud home: your cloud overview with services, uptime, security alerts and open cases" loading="lazy"></span></span>
         </a></li>
@@ -467,11 +443,6 @@ h2 .sel .hd{width:7px;height:7px}h2 .sel .tl{left:-4px;top:-4px}h2 .sel .tr{righ
           <span class="num">03</span>
           <span class="row-main">
             <span class="row-top"><span class="row-title">Access, <em>without the headache</em></span><span class="yr">2026 – now <span class="arrow" aria-hidden="true">↗</span></span></span>
-            <span class="row-sub">Identity and access management for Airtel Cloud, designed from definitions up with no PRD to start from.</span>
-            <span class="tags"><span>domain modelling</span><span>information architecture</span><span>access and trust</span></span>
-            <span class="impact goal" aria-label="Expected impact"><span class="k">Goal · not live yet</span>
-              <span class="m"><b>Unblock deals</b><i>that stalled without IAM</i></span>
-            </span>
           </span>
           <span class="media"><span class="shot model" role="img" aria-label="The access model: Provision, Define, Assign, Assume; scoped Account to Tenant to Cell"><span class="steps"><span>Provision</span><span>Define</span><span>Assign</span><span>Assume</span></span><span class="scope">Account → Tenant → <b>Cell</b></span></span></span>
         </a></li>
@@ -482,11 +453,6 @@ h2 .sel .hd{width:7px;height:7px}h2 .sel .tl{left:-4px;top:-4px}h2 .sel .tr{righ
           <span class="num">04</span>
           <span class="row-main">
             <span class="row-top"><span class="row-title">AI Signal <em>· side project</em></span><span class="yr">2026 <span class="arrow" aria-hidden="true">↗</span></span></span>
-            <span class="row-sub">A free daily brief on AI for designers. Built and shipped on my own, with AI doing the heavy lifting and editorial rules as the design.</span>
-            <span class="tags"><span>shipped solo</span><span>ai workflow</span></span>
-            <span class="impact" aria-label="Impact"><span class="k">Impact</span>
-              <span class="m"><b>Daily</b><i>published automatically, ₹0 to run</i></span>
-            </span>
           </span>
           <span class="media"><span class="shot signal" role="img" aria-label="AI Signal masthead"><span class="sig-k">AI SIGNAL · TODAY</span><b>What changed in AI for designers, in five minutes.</b><span class="sig-l"><i></i><i></i><i></i></span></span></span>
         </a></li>
@@ -494,11 +460,6 @@ h2 .sel .hd{width:7px;height:7px}h2 .sel .tl{left:-4px;top:-4px}h2 .sel .tr{righ
           <span class="num">05</span>
           <span class="row-main">
             <span class="row-top"><span class="row-title">Email agent <em>· side project</em></span><span class="yr">2026</span></span>
-            <span class="row-sub">An AI agent, built as a Gemini Gem, that writes on-guideline emails for Airtel Cloud from the company's emailer guidelines, and asks when a detail is unclear.</span>
-            <span class="tags"><span>prompt design</span><span>ai agent</span></span>
-            <span class="impact" aria-label="Impact"><span class="k">Impact</span>
-              <span class="m"><b>In use</b><i>by the business and accounts teams</i></span>
-            </span>
           </span>
           <span class="media"><span class="shot mail" role="img" aria-label="Email types the agent writes"><span class="sig-k">EMAIL TYPES</span><span class="chips"><span>Welcome</span><span>Order</span><span>Feature rollout</span><span>Maintenance</span><span>Billing</span><span>Incident</span><span>Password</span><span>New tenant / cell</span><span>Service enabled</span></span></span></span>
         </article></li>
