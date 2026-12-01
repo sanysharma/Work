@@ -180,21 +180,39 @@ main{position:relative;z-index:1;padding-top:calc(var(--bar) + env(safe-area-ins
 @media (max-width:1080px){.row{grid-template-columns:44px minmax(0,1fr)}.media{grid-column:2}.shot{height:auto;aspect-ratio:16/9}}
 @media (max-width:640px){.impact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* ---------- work rows: the card expands on hover and the screen fades in below the text ---------- */
+/* ---------- work rows: on card hover the screen appears on the right, card-height, rising 80px above the card;
+   hovering the screen itself tilts it back in 3D with a stepped trail of copies ---------- */
 @media (hover:hover) and (min-width:1081px){
-  .row{grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto 0fr;row-gap:0;
-    transition:border-color .3s,background .3s,opacity .25s linear,grid-template-rows .55s cubic-bezier(.22,1,.36,1),row-gap .55s cubic-bezier(.22,1,.36,1)}
-  .row:hover,.row:focus-visible{grid-template-rows:auto 1fr;row-gap:26px}
+  .row{grid-template-columns:44px minmax(0,1fr);overflow:visible;z-index:1}
+  .row:hover,.row:focus-visible{z-index:3}
+  .row::after{left:16px;right:16px}
   .row:hover .row-main,.row:focus-visible .row-main{transform:none}
   .row:hover .num,.row:focus-visible .num{transform:none;opacity:1}
-  .media{grid-column:2;grid-row:2;min-height:0;overflow:hidden;align-self:stretch}
-  .media .shot{flex:1;height:auto;aspect-ratio:16/8;min-height:0;opacity:0;transform:translateY(16px) scale(.98);
-    transition:opacity .35s ease,transform .6s cubic-bezier(.22,1,.36,1)}
-  .row:hover .shot,.row:focus-visible .shot{opacity:1;transform:none;box-shadow:none;transition-delay:.12s}
-  .media .shot.model,.media .shot.signal,.media .shot.mail{aspect-ratio:auto;min-height:220px}
+  .row-top{flex-direction:column-reverse;align-items:flex-start;gap:10px}
+  .row-title,.row-sub,.tags,.impact{max-width:400px}
+  .media{position:absolute;z-index:2;right:36px;top:-80px;height:100%;aspect-ratio:27/25;perspective:1300px;
+    opacity:0;visibility:hidden;transform:translateY(24px);
+    transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s linear .3s}
+  .row:hover .media,.row:focus-visible .media{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+  .media .shot,.media .ghost{position:absolute;inset:0;height:auto;border-radius:12px;transform-origin:50% 60%;
+    transform:none;box-shadow:0 22px 44px rgba(10,12,30,.24);
+    transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .4s ease}
+  .row:hover .shot,.row:focus-visible .shot{transform:none;box-shadow:0 22px 44px rgba(10,12,30,.24)}
+  .media .ghost{pointer-events:none;opacity:0;overflow:hidden;border:1px solid var(--line);background:var(--panel-2)}
+  .media .ghost img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+  /* hover the screen: tilt back and turn 30deg anti-clockwise, copies trail behind in steps */
+  .media:hover .shot{transform:rotateX(22deg) rotateZ(-30deg) scale(.9)}
+  .media:hover .ghost{opacity:var(--go)}
+  .media:hover .ghost.g1{transform:rotateX(17.6deg) rotateZ(-24deg) scale(.92) translate3d(18px,10px,-20px);transition-delay:.04s}
+  .media:hover .ghost.g2{transform:rotateX(13.2deg) rotateZ(-18deg) scale(.94) translate3d(32px,16px,-40px);transition-delay:.08s}
+  .media:hover .ghost.g3{transform:rotateX(8.8deg) rotateZ(-12deg) scale(.96) translate3d(42px,18px,-60px);transition-delay:.12s}
+  .media:hover .ghost.g4{transform:rotateX(4.4deg) rotateZ(-6deg) scale(.98) translate3d(48px,16px,-80px);transition-delay:.16s}
+  .media .shot.model,.media .shot.signal,.media .shot.mail{display:flex}
 }
 @media (hover:hover) and (min-width:1081px) and (prefers-reduced-motion:reduce){
-  .row,.media .shot{transition:none}
+  .media,.media .shot,.media .ghost{transition:none}
+  .media:hover .shot{transform:rotateZ(-30deg) scale(.9)}
+  .media:hover .ghost{opacity:0}
 }
 /* dark: a blue-violet glow behind the work list, and a tinted card on hover */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .work::before{content:"";position:absolute;inset:-60px -12vw;z-index:0;pointer-events:none;
@@ -642,6 +660,18 @@ h2 .sel .hd{width:7px;height:7px}h2 .sel .tl{left:-4px;top:-4px}h2 .sel .tr{righ
   }
   addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll);} }, {passive:true});
   addEventListener('resize', onScroll);
+  // work rows: copies of each screen for the stepped trail when it is tilted
+  if (matchMedia('(hover:hover)').matches){
+    [].slice.call(document.querySelectorAll('.row .media')).forEach(function(m){
+      var img = m.querySelector('.shot img'), shot = m.querySelector('.shot');
+      [4,3,2,1].forEach(function(k){
+        var g = document.createElement('span'); g.className = 'ghost g'+k; g.setAttribute('aria-hidden','true');
+        g.style.setProperty('--go', (0.55 - k*0.1).toFixed(2));
+        if (img){ var c = img.cloneNode(); c.alt=''; c.removeAttribute('style'); g.appendChild(c); }
+        m.insertBefore(g, shot);
+      });
+    });
+  }
   addEventListener('hashchange', show);
   show();
 })();
