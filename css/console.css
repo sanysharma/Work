@@ -378,3 +378,6 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 .proto iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
 .proto-fig figcaption a { white-space: nowrap; }
 @media (max-width: 760px) { .proto-start { padding: 11px 16px; font-size: 13px; } }
+/* nine-step process: three rows of three */
+ol.process.nine { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+@media (max-width: 600px) { ol.process.nine { grid-template-columns: 1fr; row-gap: 0; } }

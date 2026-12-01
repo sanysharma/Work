@@ -81,14 +81,17 @@
 <section class="wide-sec">
   <span class="kicker">Design process</span>
   <h2>How I worked</h2>
-  <p class="intro">With no PRD, I started from references and definitions, then let a working prototype carry the decisions.</p>
-  <ol class="process">
-    <li><b>Audit</b><span>Screen-by-screen study of AWS IAM</span></li>
-    <li><b>Consult</b><span>A multi-cloud IAM practitioner inside Airtel</span></li>
-    <li><b>Map</b><span>The legacy access model and its shortcuts</span></li>
-    <li><b>Define</b><span>Agreed names and relationships before any screen</span></li>
-    <li><b>Prototype</b><span>AI-directed prototyping on the Cloudscape system</span></li>
-    <li><b>Review</b><span>Decisions worked through with product and engineering</span></li>
+  <p class="intro">The PM shared a first version. I tested it against AWS and GCP and against how the backend actually works, rebuilt it, and prototyped every round in Gemini CLI.</p>
+  <ol class="process nine">
+    <li><b>Start</b><span>The PM shared a first version, with a Markdown brief</span></li>
+    <li><b>Evaluate</b><span>Compared it against AWS and GCP IAM</span></li>
+    <li><b>Understand</b><span>A call with engineering on the backend architecture</span></li>
+    <li><b>Rebuild</b><span>Made the changes and built my own version</span></li>
+    <li><b>Consult</b><span>Checked discrepancies with the person who runs AWS and GCP access inside Airtel</span></li>
+    <li><b>Refine</b><span>Improved my version on that feedback</span></li>
+    <li><b>Review</b><span>A review call with the engineering partner</span></li>
+    <li><b>Implement</b><span>Fed the review back into the prototype</span></li>
+    <li><b>Phase</b><span>Split into phases, since not everything fit the first development release</span></li>
   </ol>
 </section>
 
@@ -102,7 +105,7 @@
 
 <section class="narrow sec">
   <h2>The problem: one mental model for everything</h2>
-  <p>The challenge was never a single concept. It was building one coherent model across all of them, from a standing start, with no PRD. Three research threads fed it: an audit of AWS IAM, a multi-cloud IAM practitioner inside Airtel who pushed for a provider-agnostic model, and a walkthrough of the legacy system it would replace.</p>
+  <p>The challenge was never a single concept. It was building one coherent model across all of them, starting from a PM's first draft rather than a PRD. Three research threads fed it: an audit of AWS and GCP IAM, a multi-cloud IAM practitioner inside Airtel who pushed for a provider-agnostic model, and a walkthrough of the legacy system it would replace.</p>
   <p class="pull">Before drawing a single screen, I wrote definitions.</p>
 </section>
 
@@ -176,6 +179,21 @@
   <p>The trace is the point. Access in the legacy model was assembled by hand, so nobody could explain a refusal. Here every decision can be explained in the order it was made.</p>
 </section>
 
+<section class="narrow sec tight">
+  <span class="kicker">Assume, across organisations</span>
+  <h2>Managed access for Airtel's own team <span class="st st-wip">In development</span></h2>
+  <p>Airtel's managed-services team works inside client environments on the client's behalf, from migrations to security reviews. That only works if a client can grant them a role, and they can take it on in a way that is scoped and traceable.</p>
+  <p>The Assume step covers it. Clients grant roles to the managed-services team, and a <b>Managed Service</b> entry at the bottom of every service's side nav opens Managed Access. There the team searches the roles they've been granted, filtered by organisation, tenant and cell, sees whether each is available, and assumes the one they need.</p>
+</section>
+<figure class="gap-fig">
+  <div class="managed-fig">
+    <div class="mf-nav"><img src="../images/cloud/managed-nav.jpg" alt="Support service side navigation with the Managed Service entry highlighted at the bottom" loading="lazy"><span class="ru-svc">In every service's nav</span></div>
+    <div class="mf-arrow" aria-hidden="true">→</div>
+    <div class="mf-page"><img src="../images/cloud/managed-access.jpg" alt="Assumable Roles page listing client-granted roles with session status, organisation, tenant and cell, and an Assume button on each" loading="lazy"><span class="ru-svc">Opens Managed Access</span></div>
+  </div>
+  <figcaption>Fig. 2 — Managed Service in the side nav, and the Assumable Roles page it opens. Client names are made up.</figcaption>
+</figure>
+
 
 <section class="narrow sec tight">
   <span class="kicker">Decisions</span>
@@ -184,7 +202,7 @@
   <p><strong>Trust and Delegation.</strong> My first design treated them as one module. When product flagged that Delegation was being treated as a variant, I split them into two separate flows.</p>
   <p><strong>Catching my own mistake.</strong> I proposed a tree to show a user's accounts and cells, then realised it breaks when search must show matches together, and moved to expandable rows before anyone else flagged it.</p>
   <h3>Working method</h3>
-  <p>Once the Cloudscape design system was mandated, I shifted to AI-directed, surgical prototyping, which respected the platform's micro-frontend boundaries.</p>
+  <p>I built the prototype in Gemini CLI. Once the Cloudscape design system was mandated, I directed small, surgical changes rather than regenerating screens, which respected the platform's micro-frontend boundaries.</p>
 </section>
 
 <section class="narrow sec">
@@ -212,7 +230,7 @@
   <h2>Designing while the ground moved</h2>
   <p>IAM touches almost every part of the console, so the constraints came from everywhere:</p>
   <div>
-    <div class="bottleneck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><b>No PRD, and engineering had already committed to an AWS-like model</b><p>I audited AWS IAM closely, then pushed for a provider-agnostic model so the design wasn't locked to one cloud.</p></div>
+    <div class="bottleneck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><b>A first draft, not a PRD, and engineering had already committed to an AWS-like model</b><p>I audited AWS IAM closely, then pushed for a provider-agnostic model so the design wasn't locked to one cloud.</p></div>
     <div class="bottleneck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><b>Dependencies elsewhere kept moving</b><p>I designed the model first, so screens could change without the concepts changing underneath them.</p></div>
     <div class="bottleneck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><b>A mandated design system and micro-frontend boundaries</b><p>I moved to surgical, AI-directed prototyping, where careless changes across modules were costly.</p></div>
     <div class="bottleneck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><b>The legacy model had shortcuts the new one couldn't inherit</b><p>Super Admin sat outside Cell scoping; the new hierarchy made the Cell the access gate for everyone.</p></div>
@@ -249,6 +267,7 @@
         <tr><td>Login, role selection, user creation</td><td><span class="st st-live">Design done</span></td></tr>
         <tr><td>Permission sets, roles and grants</td><td><span class="st st-live">Finalised in prototype</span> <span class="st st-wip">In development</span></td></tr>
         <tr><td>Permissions and access-control flows</td><td><span class="st st-wip">Design in progress</span></td></tr>
+        <tr><td>Release phases</td><td><span class="st st-live">Planned with engineering</span></td></tr>
         <tr><td>Event tracking (about 30 events)</td><td><span class="st st-wip">Requested</span></td></tr>
         <tr><td>Formal product review</td><td><span class="st st-wip">Pending</span></td></tr>
         <tr><td>Launch</td><td><span class="st st-idea">Target January 2027</span></td></tr>
