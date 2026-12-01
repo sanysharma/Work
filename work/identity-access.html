@@ -62,6 +62,11 @@
 
 <main class="wrap body">
 
+<figure class="gap-fig">
+  <div class="ph top" style="aspect-ratio:1600/850"><video controls muted playsinline preload="metadata" poster="../images/iam/iam-tour-poster.jpg" aria-label="A tour of the IAM console prototype: the overview, users and a user's details, groups, roles and grants, trust and delegation, and the access analyzer explaining allow and deny decisions"><source src="../images/iam/iam-tour.mp4" type="video/mp4"></video></div>
+  <figcaption>Fig. 1 — A tour of the IAM console prototype with sample data: the overview, users and their access, groups, roles and grants, trust and delegation, and the access analyzer explaining why a request is allowed or denied. <a href="#try-prototype">Try it yourself ↓</a></figcaption>
+</figure>
+
 
 <section class="facts">
   <div>
@@ -145,7 +150,7 @@
       <div><b>Delegation</b><span>Its own flow, not a variant of trust</span></div>
     </div>
   </div>
-  <figcaption>Fig. 1 — Diagram, not a screenshot: the concepts I defined and agreed before any screen.</figcaption>
+  <figcaption>Fig. 2 — Diagram, not a screenshot: the concepts I defined and agreed before any screen.</figcaption>
 </figure>
 
 <section class="narrow sec tight">
@@ -191,7 +196,7 @@
     <div class="mf-arrow" aria-hidden="true">→</div>
     <div class="mf-page"><img src="../images/cloud/managed-access.jpg" alt="Assumable Roles page listing client-granted roles with session status, organisation, tenant and cell, and an Assume button on each" loading="lazy"><span class="ru-svc">Opens Managed Access</span></div>
   </div>
-  <figcaption>Fig. 2 — Managed Service in the side nav, and the Assumable Roles page it opens. Client names are made up.</figcaption>
+  <figcaption>Fig. 3 — Managed Service in the side nav, and the Assumable Roles page it opens. Client names are made up.</figcaption>
 </figure>
 
 
@@ -228,7 +233,7 @@
   <p class="aim-note">Prompts are quoted from my Gemini CLI history, lightly edited for typos and length.</p>
 </section>
 
-<figure class="proto-fig gap-fig">
+<figure class="proto-fig gap-fig" id="try-prototype">
   <span class="vis-k">Try it · interactive prototype</span>
   <div class="proto" data-src="prototypes/iam.html" data-w="1440" data-h="900">
     <img class="proto-cover" src="../images/iam/prototype-cover.jpg" alt="IAM Overview in the prototype: quick actions, pending access reviews, directory counts, my access and security health" loading="lazy">
