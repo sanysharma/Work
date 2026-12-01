@@ -180,7 +180,7 @@ main{position:relative;z-index:1;padding-top:calc(var(--bar) + env(safe-area-ins
 @media (max-width:1080px){.row{grid-template-columns:44px minmax(0,1fr)}.media{grid-column:2}.shot{height:auto;aspect-ratio:16/9}}
 @media (max-width:640px){.impact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* ---------- work rows: the screen appears only on hover, tilted and stacked, breaking out of the card ---------- */
+/* ---------- work rows: the screen wipes up into view on hover, breaking out of the card ---------- */
 @media (hover:hover) and (min-width:1081px){
   .row{grid-template-columns:44px minmax(0,1fr);overflow:visible;z-index:1}
   .row:hover,.row:focus-visible{z-index:3}
@@ -188,20 +188,20 @@ main{position:relative;z-index:1;padding-top:calc(var(--bar) + env(safe-area-ins
   .row-title,.row-sub,.tags,.impact{max-width:min(430px,46%)}
   .row-sub,.tags,.impact{max-width:430px}
   .row-top{flex-direction:column-reverse;align-items:flex-start;gap:10px}
-  .media{position:absolute;z-index:2;top:-44px;right:-48px;width:54%;aspect-ratio:16/10;pointer-events:none;perspective:1400px;
+  .media{position:absolute;z-index:2;top:-44px;right:-48px;width:54%;aspect-ratio:16/10;pointer-events:none;
     opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
-  .media .shot{height:100%;transform-origin:50% 60%;
-    transform:rotateY(-22deg) rotateX(10deg) rotateZ(-6deg) translate3d(60px,40px,0) scale(.9);
-    box-shadow:-5px 5px 0 -1px var(--panel-2),-5px 5px 0 0 var(--line-2),-10px 10px 0 -1px var(--panel-2),-10px 10px 0 0 var(--line-2),-15px 15px 0 -1px var(--panel-2),-15px 15px 0 0 var(--line-2),0 30px 60px rgba(10,12,30,.28);
-    transition:transform .75s cubic-bezier(.16,.9,.24,1),box-shadow .4s}
-  .row:hover .media,.row:focus-visible .media{opacity:1;visibility:visible;transition:opacity .3s ease}
-  .row:hover .shot,.row:focus-visible .shot{
-    transform:rotateY(-12deg) rotateX(6deg) rotateZ(-3.5deg) translate3d(var(--mx,0px),var(--my,0px),0) scale(1);
-    box-shadow:-5px 5px 0 -1px var(--panel-2),-5px 5px 0 0 var(--line-2),-10px 10px 0 -1px var(--panel-2),-10px 10px 0 0 var(--line-2),-15px 15px 0 -1px var(--panel-2),-15px 15px 0 0 var(--line-2),0 30px 60px rgba(10,12,30,.28)}
+  .media{filter:drop-shadow(0 24px 40px rgba(10,12,30,.22))}
+  .media .shot{height:100%;transform-origin:30% 100%;
+    clip-path:inset(100% 0 0 0 round 12px);transform:translateY(36px) rotate(0deg);
+    transition:clip-path .6s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+  .media .shot img{transform:scale(1.12);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+  .row:hover .media,.row:focus-visible .media{opacity:1;visibility:visible;transition:opacity .2s ease}
+  .row:hover .shot,.row:focus-visible .shot{clip-path:inset(0 0 0 0 round 12px);transform:translateY(0) rotate(-3deg)}
+  .row:hover .shot img,.row:focus-visible .shot img{transform:scale(1)}
   .row:hover .shot.model,.row:hover .shot.signal,.row:hover .shot.mail{background:var(--panel)}
 }
 @media (hover:hover) and (min-width:1081px) and (prefers-reduced-motion:reduce){
-  .media .shot,.row:hover .shot{transform:none;transition:none}
+  .media .shot,.row:hover .shot,.media .shot img{transform:none;transition:none}
 }
 /* dark: a blue-violet glow behind the work list, and a tinted card on hover */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .work::before{content:"";position:absolute;inset:-60px -12vw;z-index:0;pointer-events:none;
@@ -649,15 +649,6 @@ h2 .sel .hd{width:7px;height:7px}h2 .sel .tl{left:-4px;top:-4px}h2 .sel .tr{righ
   }
   addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll);} }, {passive:true});
   addEventListener('resize', onScroll);
-  // work rows: the hover screen drifts a little with the cursor
-  if (!reduce && matchMedia('(hover:hover)').matches){
-    document.addEventListener('mousemove', function(e){
-      var r = e.target.closest && e.target.closest('.row'); if (!r) return;
-      var b = r.getBoundingClientRect();
-      r.style.setProperty('--mx', (((e.clientX - b.left)/b.width - .5)*28).toFixed(1)+'px');
-      r.style.setProperty('--my', (((e.clientY - b.top)/b.height - .5)*18).toFixed(1)+'px');
-    }, {passive:true});
-  }
   addEventListener('hashchange', show);
   show();
 })();
