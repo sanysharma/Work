@@ -390,3 +390,8 @@ ol.process.nine { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40p
 .aim p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted-2); }
 .aim-note { font-size: 13px; color: var(--muted); }
 @media (max-width: 700px) { .ai-moments { grid-template-columns: 1fr; } }
+/* logo reversed: no tile, the selection box and spark drawn in ink */
+.logo .tile { display: none; }
+.logo .s { stroke: var(--ink-text); }
+.logo .h { fill: var(--paper); stroke: var(--ink-text); }
+.logo .sp { fill: var(--ink-text); }
