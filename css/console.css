@@ -409,3 +409,5 @@ ol.process.nine { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40p
 .duo .scroll-fig.phone-scroll { margin: 0; }
 @media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .phones { max-width: 340px; } }
+.phone-video { max-width: 340px; margin: 0 auto; }
+.phone-video video { display: block; width: 100%; height: auto; aspect-ratio: 774 / 1626; border-radius: 28px; background: #111; }
