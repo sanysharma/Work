@@ -395,3 +395,17 @@ ol.process.nine { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40p
 .logo .s { stroke: var(--ink-text); }
 .logo .h { fill: var(--paper); stroke: var(--ink-text); }
 .logo .sp { fill: var(--ink-text); }
+
+/* phone screens (earlier mobile work) */
+.phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); min-width: 0; gap: clamp(16px, 2.4vw, 28px); max-width: 980px; margin: 0 auto; align-items: start; }
+.phone { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.phone .scr { border: 1px solid var(--hair); border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 var(--hair), 0 18px 40px -26px rgba(0,0,0,.3); }
+.phone img { display: block; width: 100%; height: auto; }
+.phone b { font-size: 15px; font-weight: 700; color: var(--ink-text); }
+.phone span { font-size: 14px; line-height: 1.45; color: var(--muted-2); }
+.scroll-fig.phone-scroll { max-width: 400px; }
+.phone-scroll .sf-view { height: min(72vh, 720px); }
+.duo { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; max-width: 980px; margin: 0 auto; }
+.duo .scroll-fig.phone-scroll { margin: 0; }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .phones { max-width: 340px; } }
