@@ -395,3 +395,43 @@ ol.process.nine { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40p
 .logo .s { stroke: var(--ink-text); }
 .logo .h { fill: var(--paper); stroke: var(--ink-text); }
 .logo .sp { fill: var(--ink-text); }
+
+/* ---------- Story in four parts: image accordion timeline (campaign page) ----------
+   Markup: .ptl > .ptl-cards > .ptl-card (x4) + .ptl-ruler. Driven by js/parts-timeline.js.
+   Cards stay light in both themes because the illustrations are drawn on paper. */
+.ptl { --ew: 420px; --iw: 420px; --ih: calc(var(--iw) * .728); --tx: 132px; --red: #D91B2A; margin-top: 8px; }
+.ptl-cards { display: flex; gap: 10px; height: calc(var(--ih) + var(--tx)); }
+.ptl-card { position: relative; flex: 1 1 0; min-width: 48px; border-radius: 16px; overflow: hidden; cursor: pointer;
+  background: #FAF8F5; border: 1px solid #E4DFD7; transition: flex .7s cubic-bezier(.2,.8,.2,1); }
+.ptl-card::after { content: ""; position: absolute; inset: 0; background: #111; opacity: .15; transition: opacity .45s ease; pointer-events: none; }
+.ptl-card.is-open { flex: 5 1 0; cursor: default; }
+.ptl-card.is-open::after { opacity: 0; }
+.ptl-card:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.ptl-card img { position: absolute; top: 0; left: 50%; width: var(--iw); height: var(--ih); max-width: none; transform: translateX(-50%); }
+.ptl-text { position: absolute; z-index: 1; left: 0; bottom: 0; width: var(--ew); height: var(--tx); padding: 10px 22px 0; color: #1A1A1A;
+  display: flex; flex-direction: column; align-items: flex-start; opacity: 0; transform: translateY(8px);
+  transition: opacity .12s linear, transform 0s linear .12s; pointer-events: none; }
+.ptl-card.is-open .ptl-text { opacity: 1; transform: none; transition: opacity .4s ease .5s, transform .5s cubic-bezier(.2,.8,.2,1) .5s; }
+.ptl-k { font-size: 13px; line-height: 1.4; color: #5E5A55; }
+.ptl-t { font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; margin-top: 4px; }
+.ptl-s { font-size: 15px; line-height: 1.4; color: #3B3936; margin-top: 4px; }
+.ptl .st { margin-top: 10px; background: #fff; }
+.ptl .st-live { color: #1F6B45; } .ptl .st-wip { color: #8A5A00; }
+.ptl-ruler { position: relative; height: 58px; margin-top: 14px; overflow: hidden; }
+.ptl-strip { position: absolute; top: 0; height: 58px; will-change: transform; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.ptl-strip svg { position: absolute; top: 0; left: 0; }
+.ptl-strip line { stroke: var(--line); }
+.ptl-strip span { position: absolute; top: 28px; transform: translateX(-50%); font-size: 12.5px; white-space: nowrap; color: var(--muted); transition: color .3s; }
+.ptl-strip span.on { color: var(--ink-text); font-weight: 600; }
+.ptl-mk { position: absolute; top: 0; width: 2px; height: 22px; background: var(--red); transition: left .7s cubic-bezier(.2,.8,.2,1); }
+.ptl-mk::after { content: ""; position: absolute; left: -4px; top: -2px; border: 5px solid transparent; border-top-color: var(--red); }
+/* Narrow screens: cards stack, the open one grows downwards, the ruler is hidden */
+.ptl.is-stacked .ptl-cards { flex-direction: column; height: auto; }
+.ptl.is-stacked .ptl-card { flex: none; height: 64px; transition: height .6s cubic-bezier(.2,.8,.2,1); }
+.ptl.is-stacked .ptl-card.is-open { height: calc(var(--ih) + var(--tx)); }
+.ptl.is-stacked .ptl-card img { top: 50%; transform: translate(-50%, -50%); }
+.ptl.is-stacked .ptl-card.is-open img { top: 0; transform: translateX(-50%); }
+.ptl.is-stacked .ptl-ruler { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ptl-card, .ptl-card::after, .ptl-text, .ptl-strip, .ptl-mk, .ptl-card img { transition: none !important; }
+}
